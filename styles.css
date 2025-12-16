@@ -1,0 +1,160 @@
+/* RESET sencillo */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root{
+  --blue-bg: #fd00045f;
+  --panel-bg: #e6eefc;
+  --accent: rgba(50,120,255,0.07);
+  --accent-strong: rgba(50,120,255,0.35);
+}
+
+/* Página y header */
+/* FONDO — imagen semitransparente */
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: #ffffff;
+  background: var(--blue-bg);
+}
+
+/* pseudo-elemento para la imagen de fondo */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url('images/FondodePeru.jpg') no-repeat center center;
+  background-size: cover;
+  opacity: 0.15; /* ajusta según qué tan tenue quieras la imagen */
+  z-index: -1;
+}
+
+/* Ajustes del resto del layout para mantenerse encima del fondo */
+.page, .main, .map-wrapper, .panel {
+  position: relative;
+  z-index: 1;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 0 18px 40px;
+}
+
+/* Header: título y escudo */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 55px;
+}
+
+.header h1 {
+  font-size: 55px;
+  letter-spacing: 2px;
+  text-align: center;
+  color: #010101;
+  font-weight: 800;
+}
+
+/* Escudo en la esquina superior derecha */
+.escudo {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 96px;
+  height: auto;
+  cursor: pointer;
+}
+
+/* Main: dos columnas (mapa + iframe) */
+.main {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Left: mapa */
+.left {
+  flex: 0 0 450px;
+  max-width: 450px;
+}
+
+.map-wrapper {
+  position: relative;
+  width: 100%;
+  background: transparent;
+}
+
+/* Imagen del mapa (se escala) */
+.map-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  border-radius: 6px;
+}
+
+/* Hotspots: botones transparentes sobre el mapa */
+.hotspot {
+  position: absolute;
+  border: none;
+  background: rgba(255,255,255,0); /* transparente */
+  padding: 0;
+  outline: none;
+  cursor: pointer;
+  /* transición si se quiere efecto visual al activar */
+  transition: box-shadow .18s ease, background-color .18s ease;
+}
+
+/* estilo cuando está seleccionado (overlay sutil) */
+.hotspot--active{
+  background: var(--accent);
+  box-shadow: 0 0 0 9999px var(--accent) inset;
+  border-radius: 6px;
+}
+
+/* Right: panel con iframe */
+.right {
+  flex: 1 1 600px;
+  min-width: 300px;
+  max-width: calc(100% - 420px);
+}
+
+.panel {
+  background: var(--panel-bg);
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* Iframe ocupa el panel */
+iframe {
+  width: 100%;
+  height: 65vh;
+  border: none;
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* Responsive: en pantallas pequeñas apila el mapa y el panel */
+@media (max-width: 920px){
+  .main {
+    flex-direction: column;
+    align-items: center;
+  }
+  .left { max-width: 520px; width: 84%; }
+  .right { max-width: 520px; width: 90%; }
+  iframe { height: 56vh; }
+  .header h1 { font-size: 34px; }
+  .escudo { width: 72px; top: 6px; }
+}
+
+/* Nota: los hotspots no muestran borde al pasar el mouse */
+.hotspot:hover { background: rgba(255,255,255,0.02); } /* apenas visible */
